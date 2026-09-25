@@ -7,20 +7,22 @@ import {
   User,
   Mail,
   Phone,
+  type LucideIcon,
 } from "lucide-react"
+import type { Biodata } from "@/lib/generated/prisma/client"
 
-const biodata = [
-  { icon: User, label: "Nama Lengkap", value: "Adam Tri Wibowo" },
-  { icon: Calendar, label: "Agama", value: "Islam" },
-  { icon: MapPin, label: "Domisili", value: "Banda Aceh, Indonesia" },
-  { icon: Briefcase, label: "Profesi", value: "Pranata Komputer & Technopreneur" },
-  { icon: GraduationCap, label: "Pendidikan", value: "S1 Teknik Informatika" },
-  { icon: Languages, label: "Bahasa", value: "Indonesia, Inggris" },
-  { icon: Mail, label: "Email", value: "adam.bowo@gmail.com" },
-  { icon: Phone, label: "Telepon", value: "+62 852 7748 4818" },
-]
+const iconMap: Record<string, LucideIcon> = {
+  Briefcase,
+  Calendar,
+  GraduationCap,
+  Languages,
+  MapPin,
+  User,
+  Mail,
+  Phone,
+}
 
-export function SectionBiodata() {
+export function SectionBiodata({ items }: { items: Biodata[] }) {
   return (
     <section
       id="biodata"
@@ -41,25 +43,28 @@ export function SectionBiodata() {
       </div>
 
       <dl className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
-        {biodata.map(({ icon: Icon, label, value }, index) => (
-          <div
-            key={label}
-            className="group scroll-animate-left glass-card rounded-lg border border-border/50 bg-card/40 p-4 transition-all duration-300 hover:border-primary/40 hover:bg-card hover:scale-[1.02] cursor-pointer"
-            style={{ transitionDelay: `${index * 50}ms` }}
-          >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
-              <Icon className="h-4 w-4" aria-hidden="true" />
+        {items.map(({ id, icon, label, value }, index) => {
+          const Icon = iconMap[icon] ?? User
+          return (
+            <div
+              key={id}
+              className="group scroll-animate-left glass-card rounded-lg border border-border/50 bg-card/40 p-4 transition-all duration-300 hover:border-primary/40 hover:bg-card hover:scale-[1.02] cursor-pointer"
+              style={{ transitionDelay: `${index * 50}ms` }}
+            >
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </div>
+              <div className="flex flex-col mt-3">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  {label}
+                </dt>
+                <dd className="mt-1 text-sm font-medium text-foreground">
+                  {value}
+                </dd>
+              </div>
             </div>
-            <div className="flex flex-col mt-3">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                {label}
-              </dt>
-              <dd className="mt-1 text-sm font-medium text-foreground">
-                {value}
-              </dd>
-            </div>
-          </div>
-        ))}
+          )
+        })}
       </dl>
     </section>
   )

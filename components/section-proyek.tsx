@@ -18,134 +18,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
+import type { Project } from "@/lib/generated/prisma/client"
 
 type ProjectStatus = "Selesai" | "Berjalan" | "Tahap Perencanaan"
 
-type Project = {
-  id: string
-  company: string
-  packageName: string
-  value: number // dalam Rupiah
-  description: string
-  status: ProjectStatus
-  year: string
-  role: string
-  image: string
-}
-
-const projects: Project[] = [
-  {
-    id: "tlk-001",
-    company: "Dinas Komunikasi Informatika dan Persandian Aceh",
-    packageName: "Pengembangan Portal Internal SDM",
-    value: 1_850_000_000,
-    description:
-      "Membangun portal manajemen SDM terintegrasi untuk 12.000+ karyawan dengan modul absensi, payroll, dan KPI. Stack: Next.js, NestJS, PostgreSQL.",
-    status: "Selesai",
-    year: "2024",
-    role: "Tech Lead",
-    image: "/projects/tlk-001.jpg",
-  },
-  {
-    id: "tlk-002",
-    company: "Dinas Komunikasi Informatika dan Persandian Aceh",
-    packageName: "Migrasi Microservices Legacy ke Cloud",
-    value: 3_200_000_000,
-    description:
-      "Memimpin migrasi 18 service monolitik ke arsitektur microservices berbasis Kubernetes pada GCP, dengan zero downtime deployment.",
-    status: "Berjalan",
-    year: "2025",
-    role: "Solution Architect",
-    image: "/projects/tlk-002.jpg",
-  },
-  {
-    id: "bca-001",
-    company: "PT Bank Central Asia Tbk",
-    packageName: "Revamp Dashboard Internet Banking",
-    value: 2_450_000_000,
-    description:
-      "Redesign & implementasi UI dashboard internet banking dengan fokus aksesibilitas WCAG 2.1 AA dan peningkatan performa Core Web Vitals 40%.",
-    status: "Selesai",
-    year: "2024",
-    role: "Frontend Lead",
-    image: "/projects/bca-001.jpg",
-  },
-  {
-    id: "bca-002",
-    company: "PT Bank Central Asia Tbk",
-    packageName: "Open API Gateway untuk Mitra Fintech",
-    value: 4_100_000_000,
-    description:
-      "Pengembangan API gateway dengan OAuth2, rate limiting, dan audit log untuk integrasi 30+ mitra fintech. Throughput 5.000 RPS.",
-    status: "Berjalan",
-    year: "2025",
-    role: "Backend Engineer",
-    image: "/projects/bca-002.jpg",
-  },
-  {
-    id: "tkp-001",
-    company: "Tokopedia",
-    packageName: "Optimasi Sistem Rekomendasi Produk",
-    value: 1_650_000_000,
-    description:
-      "Implementasi sistem rekomendasi berbasis vector search untuk halaman home, meningkatkan CTR sebesar 23% pada A/B test.",
-    status: "Selesai",
-    year: "2023",
-    role: "Senior Engineer",
-    image: "/projects/tkp-001.jpg",
-  },
-  {
-    id: "tkp-002",
-    company: "Tokopedia",
-    packageName: "Seller Center Mobile App",
-    value: 980_000_000,
-    description:
-      "Pengembangan aplikasi mobile seller center berbasis React Native dengan dukungan offline-first dan sinkronisasi background.",
-    status: "Selesai",
-    year: "2023",
-    role: "Mobile Engineer",
-    image: "/projects/tkp-002.jpg",
-  },
-  {
-    id: "gov-001",
-    company: "Kementerian Komunikasi & Digital",
-    packageName: "Platform Satu Data Nasional",
-    value: 5_750_000_000,
-    description:
-      "Konsultan teknis untuk platform integrasi data antar K/L. Mendesain skema data, ETL pipeline, dan dashboard analitik berskala nasional.",
-    status: "Berjalan",
-    year: "2025",
-    role: "Technical Consultant",
-    image: "/projects/gov-001.jpg",
-  },
-  {
-    id: "gov-002",
-    company: "Kementerian Komunikasi & Digital",
-    packageName: "Sistem Monitoring Infrastruktur Digital",
-    value: 2_100_000_000,
-    description:
-      "Membangun sistem observability terpusat untuk infrastruktur digital pemerintah dengan Grafana, Prometheus, dan Loki.",
-    status: "Tahap Perencanaan",
-    year: "2026",
-    role: "Lead Engineer",
-    image: "/projects/gov-002.jpg",
-  },
-  {
-    id: "gjk-001",
-    company: "Gojek",
-    packageName: "Internal Developer Platform",
-    value: 1_300_000_000,
-    description:
-      "Membangun internal developer platform berbasis Backstage untuk standardisasi service catalog, CI/CD, dan template proyek.",
-    status: "Selesai",
-    year: "2022",
-    role: "Platform Engineer",
-    image: "/projects/gjk-001.jpg",
-  },
-]
-
 const statusStyle: Record<
-  ProjectStatus,
+  string,
   { className: string; icon: React.ComponentType<{ className?: string }> }
 > = {
   Selesai: {
@@ -162,6 +40,11 @@ const statusStyle: Record<
   },
 }
 
+const defaultStatusStyle = {
+  className: "border-muted-foreground/30 bg-muted/40 text-muted-foreground",
+  icon: CircleDashed,
+}
+
 function formatRupiah(value: number) {
   if (value >= 1_000_000_000) {
     const inMilyar = value / 1_000_000_000
@@ -176,14 +59,14 @@ function formatRupiah(value: number) {
   return `Rp ${value.toLocaleString("id-ID")}`
 }
 
-export function SectionProyek() {
+export function SectionProyek({ projects }: { projects: Project[] }) {
   const companies = useMemo(() => {
     const map = new Map<string, number>()
     projects.forEach((p) => {
       map.set(p.company, (map.get(p.company) ?? 0) + 1)
     })
     return Array.from(map.entries()).map(([name, count]) => ({ name, count }))
-  }, [])
+  }, [projects])
 
   const [activeFilter, setActiveFilter] = useState<string>("Semua")
   const [previewProject, setPreviewProject] = useState<Project | null>(null)
@@ -191,7 +74,7 @@ export function SectionProyek() {
   const filtered = useMemo(() => {
     if (activeFilter === "Semua") return projects
     return projects.filter((p) => p.company === activeFilter)
-  }, [activeFilter])
+  }, [activeFilter, projects])
 
   // Group by company
   const grouped = useMemo(() => {
@@ -304,7 +187,8 @@ export function SectionProyek() {
 
               <ol className="space-y-4">
                 {items.map((p, idx) => {
-                  const StatusIcon = statusStyle[p.status].icon
+                  const style = statusStyle[p.status] ?? defaultStatusStyle
+                  const StatusIcon = style.icon
                   return (
                     <li key={p.id}>
                       <article className="group relative rounded-lg border border-border bg-card/40 p-5 transition-all duration-300 hover:border-primary/40 hover:bg-card/80 hover:scale-[1.01] hover:shadow-[0_8px_30px_-12px_rgba(56,189,248,0.15)] cursor-pointer glass-card">
@@ -321,7 +205,7 @@ export function SectionProyek() {
                           </div>
 
                           <span
-                            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${statusStyle[p.status].className}`}
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${style.className}`}
                           >
                             <StatusIcon className="h-3 w-3" aria-hidden="true" />
                             {p.status}

@@ -11,159 +11,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
+import type { Portfolio } from "@/lib/generated/prisma/client"
 
-type Category =
-  | "Konferensi"
-  | "Workshop"
-  | "Komunitas"
-  | "Penghargaan"
-  | "Mentoring"
-  | "Podcast"
+type GalleryItem = Portfolio
 
-type GalleryItem = {
-  id: string
-  image: string
-  title: string
-  description: string
-  year: string
-  location: string
-  category: Category
-}
-
-const items: GalleryItem[] = [
-  {
-    id: "g1",
-    image: "/portfolio/keynote-jcc.jpg",
-    title: "Keynote Speaker — TechFest Nusantara",
-    description:
-      "Membawakan keynote 'Scaling Frontend di Era AI' di hadapan 2.500+ peserta dari berbagai industri.",
-    year: "2024",
-    location: "Jakarta Convention Center",
-    category: "Konferensi",
-  },
-  {
-    id: "g2",
-    image: "/portfolio/workshop-bandung.jpg",
-    title: "Workshop Next.js & Server Components",
-    description:
-      "Memfasilitasi workshop intensif 2 hari untuk 30 frontend engineer dari startup lokal Bandung.",
-    year: "2024",
-    location: "Bandung Digital Valley",
-    category: "Workshop",
-  },
-  {
-    id: "g3",
-    image: "/portfolio/devfest-singapore.jpg",
-    title: "GDG DevFest Asia",
-    description:
-      "Sesi technical talk tentang edge computing dan praktik developer experience di booth Indonesia.",
-    year: "2023",
-    location: "Marina Bay Sands, Singapura",
-    category: "Konferensi",
-  },
-  {
-    id: "g4",
-    image: "/portfolio/award-jakarta.jpg",
-    title: "Indonesia Developer Awards",
-    description:
-      "Menerima penghargaan kategori 'Tech Lead of the Year' atas kontribusi pada modernisasi sistem perbankan.",
-    year: "2024",
-    location: "Hotel Mulia, Jakarta",
-    category: "Penghargaan",
-  },
-  {
-    id: "g5",
-    image: "/portfolio/meetup-surabaya.jpg",
-    title: "JavaScript Surabaya Meetup",
-    description:
-      "Berbagi pengalaman migrasi monolith ke microservices bersama komunitas developer Surabaya.",
-    year: "2023",
-    location: "Spazio Tower, Surabaya",
-    category: "Komunitas",
-  },
-  {
-    id: "g6",
-    image: "/portfolio/hackathon-yogya.jpg",
-    title: "Juri Hackathon Garuda Hacks",
-    description:
-      "Menjadi juri teknis pada hackathon 48 jam dengan 120+ peserta dari kampus se-Indonesia.",
-    year: "2024",
-    location: "UGM, Yogyakarta",
-    category: "Mentoring",
-  },
-  {
-    id: "g7",
-    image: "/portfolio/podcast-jakarta.jpg",
-    title: "Podcast Ngoding Sambil Ngopi",
-    description:
-      "Episode tentang karier engineer Indonesia di perusahaan multinasional & strategi growth path.",
-    year: "2025",
-    location: "Studio Kemang, Jakarta",
-    category: "Podcast",
-  },
-  {
-    id: "g8",
-    image: "/portfolio/mentor-bali.jpg",
-    title: "Mentor Bootcamp Hacktiv8",
-    description:
-      "Mendampingi 18 peserta bootcamp full-stack selama 12 minggu hingga tahap demo day final project.",
-    year: "2023",
-    location: "Canggu, Bali",
-    category: "Mentoring",
-  },
-  {
-    id: "g9",
-    image: "/portfolio/panel-jakarta.jpg",
-    title: "Panel Diskusi Future of Web",
-    description:
-      "Diskusi panel bersama CTO startup tentang adopsi AI tooling dan dampaknya pada DX.",
-    year: "2025",
-    location: "Sudirman, Jakarta",
-    category: "Konferensi",
-  },
-  {
-    id: "g10",
-    image: "/portfolio/community-bandung.jpg",
-    title: "ReactJS Bandung Anniversary",
-    description:
-      "Co-organizer acara perayaan 5 tahun komunitas ReactJS Bandung dengan 200+ partisipan.",
-    year: "2022",
-    location: "Telkom University, Bandung",
-    category: "Komunitas",
-  },
-  {
-    id: "g11",
-    image: "/portfolio/keynote-kuala.jpg",
-    title: "Asia Pacific Tech Summit",
-    description:
-      "Keynote internasional tentang arsitektur sistem yang resilient pada skala enterprise.",
-    year: "2025",
-    location: "KLCC, Kuala Lumpur",
-    category: "Konferensi",
-  },
-  {
-    id: "g12",
-    image: "/portfolio/award-malang.jpg",
-    title: "Pemenang Hackathon Telkom",
-    description:
-      "Tim 'Sinergi Code' meraih juara 1 dengan solusi automasi monitoring infrastruktur.",
-    year: "2022",
-    location: "Malang, Jawa Timur",
-    category: "Penghargaan",
-  },
-]
-
-const FILTERS: Array<"Semua" | Category> = [
-  "Semua",
-  "Konferensi",
-  "Workshop",
-  "Komunitas",
-  "Penghargaan",
-  "Mentoring",
-  "Podcast",
-]
-
-const categoryAccent: Record<Category, string> = {
+const categoryAccent: Record<string, string> = {
   Konferensi: "border-primary/40 bg-primary/10 text-primary",
   Workshop: "border-amber-400/40 bg-amber-400/10 text-amber-400",
   Komunitas: "border-emerald-400/40 bg-emerald-400/10 text-emerald-400",
@@ -172,9 +24,16 @@ const categoryAccent: Record<Category, string> = {
   Podcast: "border-fuchsia-400/40 bg-fuchsia-400/10 text-fuchsia-400",
 }
 
-export function SectionPortofolio() {
-  const [activeFilter, setActiveFilter] = useState<"Semua" | Category>("Semua")
+const defaultCategoryAccent = "border-border/60 bg-card text-muted-foreground"
+
+export function SectionPortofolio({ items }: { items: GalleryItem[] }) {
+  const [activeFilter, setActiveFilter] = useState<string>("Semua")
   const [preview, setPreview] = useState<GalleryItem | null>(null)
+
+  const filters = useMemo(
+    () => ["Semua", ...Array.from(new Set(items.map((it) => it.category)))],
+    [items]
+  )
 
   const counts = useMemo(() => {
     const map = new Map<string, number>()
@@ -183,12 +42,12 @@ export function SectionPortofolio() {
       map.set(it.category, (map.get(it.category) ?? 0) + 1)
     })
     return map
-  }, [])
+  }, [items])
 
   const filtered = useMemo(() => {
     if (activeFilter === "Semua") return items
     return items.filter((it) => it.category === activeFilter)
-  }, [activeFilter])
+  }, [activeFilter, items])
 
   return (
     <section
@@ -221,7 +80,7 @@ export function SectionPortofolio() {
         aria-label="Filter berdasarkan kategori"
         className="mb-8 flex flex-wrap gap-2"
       >
-        {FILTERS.map((f) => {
+        {filters.map((f) => {
           const active = activeFilter === f
           const count = counts.get(f) ?? 0
           return (
@@ -288,7 +147,7 @@ export function SectionPortofolio() {
                 />
                 {/* Category badge */}
                 <span
-                  className={`absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider backdrop-blur-sm ${categoryAccent[it.category]}`}
+                  className={`absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider backdrop-blur-sm ${categoryAccent[it.category] ?? defaultCategoryAccent}`}
                 >
                   <Layers className="h-3 w-3" aria-hidden="true" />
                   {it.category}

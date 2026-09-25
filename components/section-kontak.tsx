@@ -1,7 +1,9 @@
 import Link from "next/link"
 import { ArrowUpRight, Mail } from "lucide-react"
+import type { Profile } from "@/lib/generated/prisma/client"
 
-export function SectionKontak() {
+export function SectionKontak({ profile }: { profile: Profile | null }) {
+  const email = profile?.email || "hello@example.com"
   return (
     <section
       id="kontak"
@@ -30,11 +32,11 @@ export function SectionKontak() {
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Link
-            href="mailto:hello@aryapratama.dev"
+            href={`mailto:${email}`}
             className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_-10px_rgba(56,189,248,0.35)] magnetic ripple"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
-            hello@aryapratama.dev
+            {email}
             <ArrowUpRight
               className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
@@ -50,15 +52,14 @@ export function SectionKontak() {
       </div>
 
       <footer className="mt-16 border-t border-border/60 pt-6">
-        <p className="font-mono text-xs leading-relaxed text-muted-foreground">
-          Dirancang dengan{" "}
-          <span className="text-primary">Next.js</span> &{" "}
-          <span className="text-primary">Tailwind CSS</span>. Diketik dengan
-          rapi di Visual Studio Code, dideploy melalui Vercel. Semua tipografi
-          menggunakan Inter dan JetBrains Mono.
-        </p>
+        {profile?.footerNote && (
+          <p
+            className="font-mono text-xs leading-relaxed text-muted-foreground"
+            dangerouslySetInnerHTML={{ __html: profile.footerNote }}
+          />
+        )}
         <p className="mt-2 font-mono text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Arya Pratama. Seluruh hak cipta dilindungi.
+          © {new Date().getFullYear()} {profile?.name}. Seluruh hak cipta dilindungi.
         </p>
       </footer>
     </section>

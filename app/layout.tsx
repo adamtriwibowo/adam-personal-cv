@@ -16,23 +16,24 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Arya Pratama — Software Engineer & Tech Lead",
+  title: "Adam Tri Wibowo — Pranata Komputer Ahli Pertama & Technopreneur",
   description:
-    "Portofolio personal Arya Pratama, Software Engineer & Tech Lead yang membangun produk digital modern, scalable, dan berfokus pada pengalaman pengguna.",
+    "Portofolio personal Adam Tri Wibowo, Pranata Komputer Ahli Pertama & Technopreneur yang membangun produk digital modern, scalable, dan berfokus pada pengalaman pengguna.",
   generator: "v0.app",
   keywords: [
     "Software Engineer",
-    "Tech Lead",
+    "Pranata Komputer",
+    "Technopreneur",
     "Full Stack Developer",
     "Portofolio",
     "Personal Branding",
     "Indonesia",
   ],
-  authors: [{ name: "Arya Pratama" }],
+  authors: [{ name: "Adam Tri Wibowo" }],
   openGraph: {
-    title: "Arya Pratama — Software Engineer & Tech Lead",
+    title: "Adam Tri Wibowo — Pranata Komputer Ahli Pertama & Technopreneur",
     description:
-      "Portofolio personal Arya Pratama, Software Engineer & Tech Lead yang membangun produk digital modern dan scalable.",
+      "Portofolio personal Adam Tri Wibowo, Pranata Komputer Ahli Pertama & Technopreneur yang membangun produk digital modern dan scalable.",
     type: "website",
     locale: "id_ID",
   },

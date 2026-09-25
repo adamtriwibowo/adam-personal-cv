@@ -1,39 +1,6 @@
-const timeline = [
-  {
-    period: "2024 — Sekarang",
-    title: "Senior Software Engineer",
-    org: "Tech Company · Jakarta",
-    description:
-      "Memimpin pengembangan design system internal dan inisiatif aksesibilitas. Bekerja lintas tim dengan product manager, designer, dan engineer.",
-    tags: ["TypeScript", "Next.js", "Design Systems"],
-  },
-  {
-    period: "2021 — 2024",
-    title: "Full Stack Engineer",
-    org: "Startup SaaS · Remote",
-    description:
-      "Membangun platform analytics dari nol hingga 50K+ pengguna aktif. Bertanggung jawab atas infrastruktur frontend, API, dan deployment.",
-    tags: ["React", "Node.js", "PostgreSQL", "AWS"],
-  },
-  {
-    period: "2019 — 2021",
-    title: "Frontend Developer",
-    org: "Digital Agency · Bandung",
-    description:
-      "Mengerjakan website klien skala enterprise dengan fokus pada performa, SEO, dan animasi interaktif.",
-    tags: ["JavaScript", "Vue", "GSAP"],
-  },
-  {
-    period: "2014 — 2018",
-    title: "S1 Teknik Informatika",
-    org: "Institut Teknologi Bandung",
-    description:
-      "Lulus dengan predikat cum laude. Aktif di komunitas competitive programming dan UX research lab.",
-    tags: ["Cum Laude", "Algoritma", "HCI"],
-  },
-]
+import type { Timeline } from "@/lib/generated/prisma/client"
 
-export function SectionPendidikan() {
+export function SectionPendidikan({ timeline }: { timeline: Timeline[] }) {
   return (
     <section
       id="pendidikan"
@@ -53,30 +20,29 @@ export function SectionPendidikan() {
         <div className="mt-2 h-px w-12 bg-primary" aria-hidden="true" />
       </div>
 
-      <ol className="space-y-6">
-        {timeline.map((item, index) => (
-          <li
-            key={item.title + item.period}
-            className="group relative grid grid-cols-1 gap-3 rounded-lg p-4 transition-all duration-300 hover:bg-card/60 sm:grid-cols-8 sm:gap-6 scroll-animate-left hover:border-primary/30 hover:shadow-lg cursor-pointer"
-            style={{ transitionDelay: `${index * 100}ms` }}
-          >
-            <div className="sm:col-span-2">
+      <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {timeline.map((item, index) => {
+          const tags: string[] = JSON.parse(item.tags)
+          return (
+            <li
+              key={item.id}
+              className="group relative flex flex-col gap-2 rounded-lg border border-border/50 bg-card/40 p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-card/60 hover:border-primary/30 hover:shadow-lg scroll-animate-left cursor-pointer"
+              style={{ transitionDelay: `${index * 100}ms` }}
+            >
               <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted-foreground group-hover:text-primary transition-colors">
                 {item.period}
               </p>
-            </div>
-            <div className="sm:col-span-6">
               <h4 className="text-base font-semibold text-foreground transition-colors group-hover:text-primary">
                 {item.title}
               </h4>
-              <p className="mt-0.5 text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors">
+              <p className="text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors">
                 {item.org}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <p className="text-sm leading-relaxed text-muted-foreground">
                 {item.description}
               </p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {item.tags.map((tag, tagIdx) => (
+              <ul className="mt-1 flex flex-wrap gap-2">
+                {tags.map((tag, tagIdx) => (
                   <li
                     key={tag}
                     className="glow ripple rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 font-mono text-[11px] text-primary transition-all duration-300 hover:bg-primary/20"
@@ -86,9 +52,9 @@ export function SectionPendidikan() {
                   </li>
                 ))}
               </ul>
-            </div>
-          </li>
-        ))}
+            </li>
+          )
+        })}
       </ol>
     </section>
   )

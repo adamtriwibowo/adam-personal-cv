@@ -14,3 +14,14 @@ next.user-config.*
 node_modules
 .next/
 .DS_Store
+/lib/generated/prisma
+
+.vercel
+.env*
+
+# Local tooling artifacts
+.agents/
+.blackbox/
+.claude/
+skills-lock.json
+dev.db

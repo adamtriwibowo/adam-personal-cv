@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String   @default("Admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Profile {
+  id          String   @id @default(cuid())
+  name        String
+  title       String
+  subtitle    String
+  description String
+  location    String
+  available   Boolean  @default(true)
+  github      String   @default("")
+  linkedin    String   @default("")
+  twitter     String   @default("")
+  instagram   String   @default("")
+  email       String   @default("")
+  footerNote  String   @default("")
+  updatedAt   DateTime @updatedAt
+}
+
+model Tentang {
+  id      String @id @default(cuid())
+  content String
+}
+
+model Biodata {
+  id    String @id @default(cuid())
+  label String
+  value String
+  icon  String
+  order Int    @default(0)
+}
+
+model SkillGroup {
+  id    String  @id @default(cuid())
+  label String
+  order Int     @default(0)
+  items Skill[]
+}
+
+model Skill {
+  id      String     @id @default(cuid())
+  name    String
+  order   Int        @default(0)
+  groupId String
+  group   SkillGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  company     String
+  packageName String
+  value       Float
+  description String
+  status      String
+  year        String
+  role        String
+  image       String
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Portfolio {
+  id          String   @id @default(cuid())
+  image       String
+  title       String
+  description String
+  year        String
+  location    String
+  category    String
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Timeline {
+  id          String @id @default(cuid())
+  category    String @default("pendidikan")
+  period      String
+  title       String
+  org         String
+  description String
+  tags        String
+  order       Int    @default(0)
+}

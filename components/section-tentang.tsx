@@ -1,4 +1,8 @@
-export function SectionTentang() {
+import type { Tentang } from "@/lib/generated/prisma/client"
+
+export function SectionTentang({ tentang }: { tentang: Tentang | null }) {
+  const paragraphs: string[] = tentang ? JSON.parse(tentang.content) : []
+
   return (
     <section
       id="tentang"
@@ -13,29 +17,14 @@ export function SectionTentang() {
       </div>
 
       <div className="space-y-4 text-pretty leading-relaxed text-muted-foreground">
-        <p className="scroll-animate transition-all duration-500">
-          Saya seorang <span className="font-medium text-foreground">Software Engineer</span> dan{" "}
-          <span className="font-medium text-foreground">Tech Lead</span> yang berfokus
-          membangun produk digital modern dengan perpaduan desain yang matang dan
-          teknik rekayasa yang kokoh. Bagi saya, antarmuka yang baik bukan sekadar
-          tampilan—ia adalah jembatan antara teknologi dan manusia.
-        </p>
-        <p className="scroll-animate transition-all duration-500 delay-100">
-          Saat ini saya bekerja sebagai{" "}
-          <span className="font-medium text-foreground">
-            Senior Software Engineer di sebuah perusahaan teknologi
-          </span>
-          , kepemimpinan tim kecil yang berdedikasi pada{" "}
-          <span className="font-medium text-foreground">design systems</span>,{" "}
-          <span className="font-medium text-foreground">aksesibilitas</span>, dan{" "}
-          <span className="font-medium text-foreground">platform engineering</span>.
-        </p>
-        <p className="scroll-animate transition-all duration-500 delay-200">
-          Sebelumnya saya pernah membangun perangkat lunak lintas industri—mulai
-          dari startup fintech, agensi digital, hingga produk SaaS skala
-          internasional. Di waktu luang, saya menulis artikel teknis, mentoring
-          developer junior, dan eksplorasi side project yang menyenangkan.
-        </p>
+        {paragraphs.map((paragraph, index) => (
+          <p
+            key={index}
+            className="scroll-animate transition-all duration-500"
+            style={{ transitionDelay: `${index * 100}ms` }}
+            dangerouslySetInnerHTML={{ __html: paragraph }}
+          />
+        ))}
       </div>
     </section>
   )
