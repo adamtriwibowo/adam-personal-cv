@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect } from "react"
 import { toast } from "sonner"
+import Image from "next/image"
 import { updateProfileAction } from "@/lib/actions/profile"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -20,6 +21,23 @@ export function ProfileForm({ profile }: { profile: Profile | null }) {
 
   return (
     <form action={formAction} className="space-y-6">
+      <div className="space-y-1.5">
+        <Label htmlFor="photo">Foto Profil</Label>
+        <div className="flex items-center gap-4">
+          <Image
+            src={profile?.photo || "/profile.jpg"}
+            alt="Foto profil saat ini"
+            width={64}
+            height={64}
+            className="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-primary/30"
+          />
+          <Input id="photo" name="photo" type="file" accept="image/*" className="max-w-xs" />
+        </div>
+        <p className="text-xs text-muted-foreground">
+          Rasio persegi (1:1) paling pas. Kosongkan kalau tidak ingin mengganti foto.
+        </p>
+      </div>
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label htmlFor="name">Nama Lengkap</Label>

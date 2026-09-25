@@ -136,7 +136,7 @@ export function ProfileSidebar({
         <div className="flex items-center gap-4">
           <div className="group relative h-16 w-16 shrink-0 overflow-hidden rounded-full ring-2 ring-primary/30 ring-offset-2 ring-offset-background transition-all duration-300 hover:ring-primary/60 hover:scale-105">
             <Image
-              src="/profile.jpg"
+              src={profile?.photo || "/profile.jpg"}
               alt={`Foto profil ${profile?.name ?? ""}`}
               fill
               sizes="64px"

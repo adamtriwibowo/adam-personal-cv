@@ -30,6 +30,7 @@ model Profile {
   instagram   String   @default("")
   email       String   @default("")
   footerNote  String   @default("")
+  photo       String   @default("/profile.jpg")
   updatedAt   DateTime @updatedAt
 }
 
